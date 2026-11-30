@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nl-to-ecutest-sequence-agent</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+        }
+        textarea, pre {
+            background-color: #282828;
+            border: 1px solid #3e3e3e;
+            color: #d4d4d4;
+            padding: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #3e3e3e;
+            border: none;
+            color: #d4d4d4;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <textarea id="input" rows="10">Start engine
+Check dashboard
+Accelerate to 60 km/h
+Brake to a stop</textarea><br>
+    <button id="run">Run</button><br>
+    <pre id="output"></pre>
+
+    <script>
+        document.getElementById('run').addEventListener('click', function() {
+            const input = document.getElementById('input').value;
+            const output = document.getElementById('output');
+            const steps = input.split('\n');
+            const testBlocks = steps.map(step => ({ step, action: step }));
+            const result = { test_sequence: testBlocks };
+            output.textContent = JSON.stringify(result, null, 2);
+        });
+
+        document.getElementById('run').click();
+    </script>
+</body>
+</html>
